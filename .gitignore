@@ -1,0 +1,13 @@
+build/
+debug/
+release/
+*.user
+*.o
+moc_*
+qrc_*
+ui_*
+*.exe
+*.dll
+*.so
+*.dylib
+.DS_Store
