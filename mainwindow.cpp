@@ -17,6 +17,7 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
+    qRegisterMetaType<QMap<QString, qint64>>("QMap<QString,qint64>");
     setWindowTitle("Фоновый парсер текста");
     resize(620, 480);
 
