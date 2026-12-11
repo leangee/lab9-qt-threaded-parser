@@ -6,6 +6,8 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
+#include <QMetaObject>
+#include <QMetaType>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QTextEdit>
@@ -77,7 +79,8 @@ void MainWindow::startParsing()
     m_parser->moveToThread(m_thread);
 
     connect(m_thread, &QThread::started, this, [this]() {
-        emit m_parser->parseFile(m_filePath);
+        QMetaObject::invokeMethod(m_parser, "parseFile", Qt::QueuedConnection,
+                                  Q_ARG(QString, m_filePath));
     });
     connect(m_parser, &FileParser::progressChanged,
             m_progress, &QProgressBar::setValue, Qt::QueuedConnection);
